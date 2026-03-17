@@ -1,0 +1,31 @@
+package catf.Requirements
+
+// ---------------------------------------------------------------------------
+// Validation rules — evaluated by the TRLC compiler
+// ---------------------------------------------------------------------------
+
+checks Requirement {
+    // Critical requirements MUST have a test case before being marked Implemented
+    (priority == Priority.Critical and status == Status.Implemented) implies (verified_by != null)
+        error "A critical requirement must be linked to a test case for verification."
+
+    // Any implemented requirement should have a test case
+    status == Status.Implemented implies verified_by != null
+        warning "Implemented requirement is missing a link to its test case."
+
+    // Ensure IDs follow the project standard (e.g., FUN-001)
+    matches(id, "[A-Z]{3,4}-[0-9]{3}")
+        error "Requirement ID format must be AAA-NNN (e.g., FUN-001)."
+}
+
+checks Performance_Requirement {
+    // Performance requirements must have a concrete, positive target value
+    target_value > 0
+        error "Performance requirement must have a quantifiable target value greater than zero."
+}
+
+checks Security_Requirement {
+    // Security requirements can never be low priority
+    priority != Priority.Low
+        error "A security requirement cannot be assigned a low priority."
+}

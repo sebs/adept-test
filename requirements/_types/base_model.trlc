@@ -1,0 +1,43 @@
+package catf.Requirements
+
+// ---------------------------------------------------------------------------
+// Enums
+// ---------------------------------------------------------------------------
+
+enum Status { Proposed, Active, Implemented, Verified, Rejected }
+enum Priority { Low, Medium, High, Critical }
+
+// ---------------------------------------------------------------------------
+// Reusable types
+// ---------------------------------------------------------------------------
+
+type Test_Case {
+    test_id String,
+    description String
+}
+
+// ---------------------------------------------------------------------------
+// Requirement type hierarchy
+// ---------------------------------------------------------------------------
+
+abstract type Requirement {
+    id String
+    description Markup_String
+    status Status
+    priority Priority
+    decomposes optional Requirement
+    verified_by optional Test_Case
+}
+
+type Functional_Requirement extends Requirement {
+    user_story String
+}
+
+type Performance_Requirement extends Requirement {
+    metric String
+    target_value Integer
+}
+
+type Security_Requirement extends Requirement {
+    threat_category String
+}

@@ -1,0 +1,34 @@
+version: 1
+
+project:
+  name: "catf"
+  trlc_package: catf.Requirements
+
+paths:
+  user_stories: user_stories/
+  requirements: requirements/
+  adrs: adrs/
+  releases: releases/
+  post_mortems: post_mortems/
+  estimates: estimates/
+
+git:
+  remote: origin
+  default_branch: main
+
+validation:
+  run_on_save: true
+  strict_mode: false
+
+estimation:
+  default_weights:
+    benefit: 1.5
+    penalty: 1.5
+    estimate: 1.5
+    risk: 1.5
+
+id_patterns:
+  user_story: "US-\d+"
+  adr: "ADR-\d+"
+  post_mortem: "PM-\d+"
+  requirement: "[A-Z]{3,4}-\d{3}"
